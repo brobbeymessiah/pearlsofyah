@@ -26,6 +26,6 @@ export function buildWhatsAppUrl(registration: Registration): string {
     `Phone / WhatsApp: ${registration.phone}`,
     `Town / area: ${registration.location}`,
   ].join('\n');
-  return `https://wa.me/233543278674?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/233546777422?text=${encodeURIComponent(message)}`;
 }
 
