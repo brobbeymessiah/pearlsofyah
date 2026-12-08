@@ -23,3 +23,5 @@ dist/ — Generated production output
 
 Registrations open WhatsApp addressed to 054 6777 422.
 Participants must tap Send. This page does not store registrations.
+
+Cloudflare Workers: build with npm run build, deploy with npx wrangler deploy. wrangler.jsonc serves dist directly without the Cloudflare Vite plugin.
