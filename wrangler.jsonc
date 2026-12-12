@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pearlsofyah",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-08",
+  "vars": {
+    "GOOGLE_SHEETS_WEBHOOK_URL": "https://script.google.com/macros/s/AKfycbyvPewCpk2B_-GAm9pqloL29IxGc90yPwJgIBxs38h1yyuM9zm4HLkfq3UvyVBQ0oy0dA/exec"
+  },
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
