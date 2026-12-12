@@ -19,7 +19,10 @@ export default {
     const origin = request.headers.get('Origin');
     if (origin && origin !== url.origin) return json({ error: 'Invalid origin.' }, 403);
     if (!env.GOOGLE_SHEETS_WEBHOOK_URL || !env.REGISTRATION_SECRET) {
-      return json({ error: 'Registration is not available yet. Please try again later.' }, 503);
+      return json({
+        error: 'Registration is not available yet. Please try again later.',
+        code: !env.REGISTRATION_SECRET ? 'MISSING_REGISTRATION_SECRET' : 'MISSING_SHEETS_ENDPOINT',
+      }, 503);
     }
     if (!request.headers.get('Content-Type')?.includes('application/json')) {
       return json({ error: 'Expected JSON.' }, 415);
