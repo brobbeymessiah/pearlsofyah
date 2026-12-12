@@ -56,7 +56,6 @@ export default function RegistrationForm() {
     <input id="location" name="location" autoComplete="address-level2" maxLength={100} required />
     <button type="submit">{submitting ? 'Registering…' : registered ? 'Registered' : 'Register for the program'}</button>
     </fieldset>
-    <p className="note">Your name, phone number and town/area will be saved privately for the organizer to manage registrations and contact you about the program.</p>
     <p role="status" aria-live="polite" className="note">{status}</p>
     {registered && <button type="button" onClick={() => {
       setRegistered(false);
