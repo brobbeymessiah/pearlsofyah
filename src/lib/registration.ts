@@ -16,16 +16,13 @@ export interface Registration {
   location: string;
 }
 
-export function buildWhatsAppUrl(registration: Registration): string {
-  const message = [
-    'Hello, I would like to register for the Convocation & Free Skill Training on Saturday, 12 December 2026 at 9:00 AM.',
-    '',
-    'I am registering for the full program covering all the listed skills.',
-    '',
-    `Full name: ${registration.name}`,
-    `Phone / WhatsApp: ${registration.phone}`,
-    `Town / area: ${registration.location}`,
-  ].join('\n');
-  return `https://wa.me/233546777422?text=${encodeURIComponent(message)}`;
+export function isValidRegistration(value: unknown): value is Registration {
+  if (!value || typeof value !== 'object') return false;
+  const { name, phone, location } = value as Record<string, unknown>;
+  return typeof name === 'string' && name.trim().length > 0 && name.length <= 100
+    && typeof location === 'string' && location.trim().length > 0 && location.length <= 100
+    && typeof phone === 'string' && phone.length <= 25
+    && /^[+\d\s().-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 9
+    && phone.replace(/\D/g, '').length <= 15;
 }
 
