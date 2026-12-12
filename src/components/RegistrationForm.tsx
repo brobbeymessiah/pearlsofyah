@@ -46,7 +46,6 @@ export default function RegistrationForm() {
 
   return <form id="registration" onSubmit={handleSubmit}>
     <h2>Register for the program</h2>
-    <p className="note">Training is free and covers all the skills listed. Register once for the full program.</p>
     <fieldset disabled={submitting || registered}>
     <label htmlFor="name">Full name</label>
     <input id="name" name="name" autoComplete="name" maxLength={100} required />
